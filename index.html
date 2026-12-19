@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lina'ya Özel 🖤</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #3a0ca3 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(20, 20, 30, 0.94);
+            color: #f8f9fa;
+            padding: 35px 25px;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 77, 109, 0.35);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+            max-width: 360px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 26px;
+            margin: 0 0 10px;
+        }
+
+        p {
+            color: #d1d5db;
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 0 0 25px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.25s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #e63946, #ff4d6d);
+            color: white;
+            font-size: 18px;
+            padding: 14px 36px;
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.45);
+            width: 80%;
+        }
+
+        #yesBtn:active {
+            transform: scale(0.96);
+        }
+
+        #noBtn {
+            background-color: #2b2d42;
+            color: #d1d5db;
+            border: 1px solid #4a4e69;
+            font-size: 15px;
+            padding: 10px 24px;
+            width: 55%;
+            overflow: hidden;
+        }
+
+        #noBtn.gone {
+            opacity: 0;
+            transform: scale(0);
+            padding: 0;
+            margin: 0;
+            height: 0;
+            border: none;
+            pointer-events: none;
+        }
+
+        .shake {
+            animation: shake 0.35s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-8px);
+            }
+
+            75% {
+                transform: translateX(8px);
+            }
+        }
+
+        #successMessage {
+            display: none;
+        }
+
+        .ring-scene {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .glow {
+            position: absolute;
+            top: 10px;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 77, 109, 0.35) 45%, transparent 70%);
+            opacity: 0;
+            transform: scale(0.5);
+            animation: glowAnim 1.2s ease 0.8s forwards, pulseGlow 2s ease-in-out 2s infinite;
+        }
+
+        @keyframes glowAnim {
+            to {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.85;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .box-base {
+            width: 130px;
+            height: 55px;
+            background: linear-gradient(145deg, #b5173e, #590016);
+            border-radius: 10px 10px 18px 18px;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+        }
+
+        .box-base::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            width: 112px;
+            height: 14px;
+            background: #1a030a;
+            border-radius: 50%;
+        }
+
+        .box-base::after {
+            content: '';
+            position: absolute;
+            bottom: 18px;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+        }
+
+        .box-lid {
+            position: absolute;
+            bottom: 50px;
+            width: 134px;
+            height: 52px;
+            background: linear-gradient(145deg, #d91e4a, #6b031d);
+            border-radius: 22px 22px 6px 6px;
+            transform-origin: bottom center;
+            z-index: 4;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            animation: openLid 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+        }
+
+        @keyframes openLid {
+            0% {
+                transform: rotateX(0deg) translateY(0);
+            }
+
+            100% {
+                transform: rotateX(115deg) translateY(-10px);
+                opacity: 0.92;
+            }
+        }
+
+        .ring {
+            position: absolute;
+            bottom: 38px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: translateY(20px) scale(0.6);
+            opacity: 0;
+            animation: riseRing 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards, floatRing 2.5s ease-in-out 1.6s infinite;
+        }
+
+        @keyframes riseRing {
+            0% {
+                transform: translateY(25px) scale(0.6);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(-48px) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes floatRing {
+
+            0%,
+            100% {
+                transform: translateY(-48px);
+            }
+
+            50% {
+                transform: translateY(-56px);
+            }
+        }
+
+        .diamond {
+            width: 48px;
+            height: 40px;
+            margin-bottom: -7px;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px rgba(173, 216, 255, 0.95));
+            animation: sparkle 1.8s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 8px rgba(180, 225, 255, 0.8)) brightness(1);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 18px rgba(255, 255, 255, 1)) brightness(1.25);
+            }
+        }
+
+        .band-real {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 7px solid #e5e7eb;
+            box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.25), 0 0 8px rgba(255, 255, 255, 0.8);
+            background: transparent;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: flyUp 3.5s linear forwards;
+        }
+
+        @keyframes flyUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="questionBox">
+        <h1 id="titleText">Dinle Lina. 😏</h1>
+        <p id="subText">Fazla uzatmaya gerek yok...<br><strong>Benimle çıkıyor musun?</strong></p>
+        <div class="buttons">
+            <button id="yesBtn" onclick="sayYes()">Evet 🖤</button>
+            <button id="noBtn" onclick="thinkAgain()">Hayır</button>
+        </div>
+    </div>
+
+    <div class="card" id="successMessage">
+        <div class="ring-scene">
+            <div class="glow"></div>
+            <div class="ring">
+                <svg class="diamond" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="16,4 48,4 62,18 32,50 2,18" fill="#d9f2ff" stroke="#7ec8e3" stroke-width="2" />
+                    <polygon points="16,4 32,18 2,18" fill="#ffffff" />
+                    <polygon points="48,4 62,18 32,18" fill="#bce6ff" />
+                    <polygon points="16,4 48,4 32,18" fill="#eaf8ff" />
+                    <polygon points="2,18 32,18 32,50" fill="#a8dcfa" />
+                    <polygon points="62,18 32,18 32,50" fill="#e6f6ff" />
+                    <polygon points="24,18 40,18 32,50" fill="#ffffff" opacity="0.6" />
+                </svg>
+                <div class="band-real"></div>
+            </div>
+            <div class="box-lid"></div>
+            <div class="box-base"></div>
+        </div>
+        <h1 id="successTitle">Doğru karar, Lina. 😏</h1>
+        <p id="successSub">Naz yapmaya gerek yoktu, ikimiz de sonunu biliyorduk.<br>Tek taş şimdilik sanal, gerisi için
+            hazırlan. 🖤</p>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const messages = [
+            { title: "Naz mı yapıyorsun? 😏", sub: "Bence ikimiz de ne istediğini biliyoruz.<br><strong>Tekrar düşün.</strong>", no: "Hayır" },
+            { title: "Güzel deneme. 😎", sub: "Ama bu oyunda benim kurallarım geçerli.<br><strong>Doğru butona bas.</strong>", no: "Hâlâ hayır" },
+            { title: "Şansını zorluyorsun Lina. 🔥", sub: "Bak 'Evet' butonu giderek büyüyor...<br><strong>Direnmeyi bırak bence.</strong>", no: "Son kararım" }
+        ];
+
+        function thinkAgain() {
+            const box = document.getElementById('questionBox');
+            const title = document.getElementById('titleText');
+            const sub = document.getElementById('subText');
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+
+            box.classList.remove('shake');
+            void box.offsetWidth;
+            box.classList.add('shake');
+
+            noCount++;
+
+            if (noCount >= messages.length) {
+                title.innerHTML = "Oyun bitti, Lina. 😏";
+                sub.innerHTML = "Hayır seçeneğini kaldırdım.<br><strong>Şimdi tek cevap var.</strong>";
+                noBtn.classList.add('gone');
+                yesBtn.style.fontSize = '28px';
+                yesBtn.style.padding = '20px 40px';
+                yesBtn.style.width = '100%';
+                return;
+            }
+
+            const msg = messages[noCount];
+            title.innerHTML = msg.title;
+            sub.innerHTML = msg.sub;
+            noBtn.innerText = msg.no;
+
+            const newYesSize = Math.min(18 + noCount * 3, 27);
+            const newYesPad = Math.min(14 + noCount * 3, 22);
+            yesBtn.style.fontSize = newYesSize + 'px';
+            yesBtn.style.padding = newYesPad + 'px 36px';
+            yesBtn.style.width = Math.min(80 + noCount * 8, 96) + '%';
+        }
+
+        function sayYes() {
+            const successTitle = document.getElementById('successTitle');
+            const successSub = document.getElementById('successSub');
+
+            if (noCount === 0) {
+                successTitle.innerHTML = "Bu kadar kolay olacağını bilmiyordum. 😎";
+                successSub.innerHTML = "Hızlı kararlar hoşuma gider, Lina.<br>Tek taş şimdilik sanal, sıradaki hamle sende. 🖤";
+            } else {
+                successTitle.innerHTML = "Doğru karar, Lina. 😏";
+                successSub.innerHTML = "Naz yapmaya gerek yoktu, ikimiz de sonunu biliyorduk.<br>Tek taş şimdilik sanal, gerisi için hazırlan. 🖤";
+            }
+
+            document.getElementById('questionBox').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            launchHearts();
+        }
+
+        function launchHearts() {
+            const emojis = ['🖤', '🔥', '✨', '💍', '😏'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (18 + Math.random() * 18) + 'px';
+                    heart.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4500);
+                }, i * 120);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
